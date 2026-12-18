@@ -21,6 +21,7 @@
             --border-dark: #1e293b;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; color: var(--text-dark); background: #fff; line-height: 1.6; }
         .top-banner { background: #05080f; color: #94a3b8; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 8px 16px; border-bottom: 1px solid var(--border-dark); }
         header { background: var(--bg-dark); color: var(--text-light); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--accent-gold); }
@@ -31,22 +32,22 @@
         nav ul { display: flex; list-style: none; gap: 24px; }
         nav a { color: #e2e8f0; text-decoration: none; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
         nav a:hover { color: var(--accent-gold); }
-        .btn-briefing { background: var(--accent-gold); color: #0a0f1a; padding: 9px 14px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
+        .btn-briefing { background: var(--accent-gold); color: #0a0f1a; padding: 9px 14px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border: none; cursor: pointer; }
         .hero { background: linear-gradient(135deg, #070b14 0%, #111c33 100%); color: #fff; padding: 64px 20px; border-bottom: 1px solid var(--border-dark); }
         .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
         .hero-kicker { color: var(--accent-gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; display: block; }
         .hero h2 { font-family: 'Merriweather', serif; font-size: 2.3rem; line-height: 1.25; margin-bottom: 20px; }
         .hero p { color: #cbd5e1; font-size: 1rem; margin-bottom: 28px; }
         .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-        .btn-primary { background: #fff; color: var(--bg-dark); padding: 13px 22px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
-        .btn-secondary { border: 1px solid #64748b; color: #fff; padding: 13px 22px; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
+        .btn-primary { background: #fff; color: var(--bg-dark); padding: 13px 22px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border: none; cursor: pointer; }
+        .btn-secondary { border: 1px solid #64748b; color: #fff; padding: 13px 22px; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; background: transparent; cursor: pointer; }
         .hero-panel { background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; border-left: 4px solid var(--accent-gold); padding: 26px; }
         .hero-panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-gold); margin-bottom: 14px; }
         .hero-panel ul { list-style: none; }
         .hero-panel li { padding: 10px 0; border-bottom: 1px solid #1e293b; font-size: 0.9rem; color: #e2e8f0; }
         .hero-panel li:last-child { border-bottom: none; }
-        .mandate-strip { background: var(--bg-light); border-bottom: 1px solid var(--border-subtle); padding: 28px 20px; }
-        .mandate-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+        .mandate-strip { background: var(--bg-light); border-bottom: 1px solid var(--border-subtle); padding: 24px 20px; }
+        .mandate-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; font-size: 0.92rem; color: var(--text-dark); }
         .mandate-badge { background: var(--bg-dark); color: var(--accent-gold); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; padding: 8px 12px; text-transform: uppercase; white-space: nowrap; }
         section { padding: 64px 20px; }
         .container { max-width: 1200px; margin: 0 auto; }
@@ -54,10 +55,12 @@
         .section-header h2 { font-family: 'Merriweather', serif; font-size: 1.75rem; }
         .section-header span { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-        .intel-card { border: 1px solid var(--border-subtle); padding: 28px; background: #fff; }
+        .intel-card { border: 1px solid var(--border-subtle); padding: 28px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
         .card-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-blue); margin-bottom: 10px; display: block; }
         .intel-card h3 { font-family: 'Merriweather', serif; font-size: 1.2rem; margin-bottom: 12px; }
-        .intel-card p { color: var(--text-muted); font-size: 0.92rem; }
+        .intel-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
+        .card-link { background: none; border: none; color: var(--bg-dark); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; text-align: left; padding: 0; }
+        .card-link:hover { color: var(--accent-gold); }
         .directorates { background: var(--bg-dark); color: var(--text-light); }
         .directorates .section-header { border-bottom-color: #334155; }
         .directorates .section-header h2 { color: #fff; }
@@ -69,9 +72,6 @@
         .exec-box { background: var(--bg-light); border-left: 4px solid var(--bg-dark); padding: 30px; }
         .exec-box h3 { font-family: 'Merriweather', serif; font-size: 1.35rem; margin-bottom: 6px; }
         .exec-role { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-blue); margin-bottom: 14px; display: block; }
-        form { display: grid; gap: 14px; }
-        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; font-family: 'Inter', sans-serif; font-size: 0.92rem; }
-        button[type="submit"] { background: var(--bg-dark); color: #fff; border: none; padding: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; }
         footer { background: #05080f; color: #94a3b8; padding: 48px 20px 28px; font-size: 0.85rem; }
         .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #1e293b; }
         .footer-grid h4 { color: #fff; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.78rem; margin-bottom: 14px; }
@@ -111,7 +111,7 @@
                     <li><a href="#contact">Briefing Request</a></li>
                 </ul>
             </nav>
-            <a href="#contact" class="btn-briefing">Request Vetting</a>
+            <button type="button" onclick="openMkscaModal()" class="btn-briefing">Request Vetting</button>
         </div>
     </header>
 
@@ -120,76 +120,3 @@
             <div>
                 <span class="hero-kicker">Strategic Security Intelligence &bull; Est. 2023</span>
                 <h2>Actionable Intelligence for High-Stakes Decisions.</h2>
-                <p>Mwenda Kiambi Security Consulting Agency (MKSCA) provides executive background vetting, private investigative analysis, and organizational risk mitigation across Kenya. We deliver clarity before commitment.</p>
-                <div class="hero-actions"><!-- MKSCA Vetting & Intelligence Intake Modal -->
-<div id="mkscaModal" onclick="if(event.target === this) closeMkscaModal()" style="display:none; position:fixed; inset:0; background:rgba(10,15,24,0.88); z-index:9999; align-items:center; justify-content:center; padding:16px; overflow-y:auto; font-family:Georgia, serif;">
-  <div style="background:#0f172a; border:1px solid #334155; max-width:480px; width:100%; padding:24px; color:#f8fafc; box-shadow:0 20px 25px -5px rgba(0,0,0,0.6); margin:auto;">
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:12px; margin-bottom:16px;">
-      <span style="font-family:'Courier New', monospace; font-size:12px; letter-spacing:1.5px; color:#38bdf8; text-transform:uppercase;">CONFIDENTIAL INTAKE &bull; MKSCA DESK</span>
-      <button type="button" onclick="closeMkscaModal()" aria-label="Close modal" style="background:none; border:none; color:#94a3b8; font-size:22px; line-height:1; cursor:pointer;">&times;</button>
-    </div>
-
-    <h3 style="margin:0 0 8px 0; font-size:20px; color:#ffffff;">Initiate Security or Vetting Inquiry</h3>
-    <p style="margin:0 0 16px 0; font-size:13px; color:#cbd5e1; line-height:1.5;">Select a directorate below to dispatch a pre-formatted WhatsApp brief directly to the Lead Security Consultant.</p>
-
-    <label for="mkscaService" style="display:block; font-family:'Courier New', monospace; font-size:11px; color:#94a3b8; margin-bottom:6px; text-transform:uppercase;">1. Select Directorate / Service</label>
-    <select id="mkscaService" style="width:100%; padding:10px; background:#1e293b; border:1px solid #475569; color:#ffffff; font-size:14px; margin-bottom:14px;">
-      <option value="Pre-Employment & Executive Background Vetting">Executive &amp; Pre-Employment Background Vetting</option>
-      <option value="Private & Corporate Investigative Analysis">Private &amp; Corporate Investigative Analysis</option>
-      <option value="CCTV Surveillance & POS System Security Audit">CCTV Surveillance &amp; System Security Audit</option>
-      <option value="Organizational Risk Mitigation & KDPA Compliance">Organizational Risk &amp; Data Protection (KDPA) Advisory</option>
-      <option value="Community Directorate (Males Against GBV / Child & Youth Safety)">Community Directorate (Males Against GBV / Child &amp; Youth Safety)</option>
-    </select>
-
-    <label for="mkscaClientName" style="display:block; font-family:'Courier New', monospace; font-size:11px; color:#94a3b8; margin-bottom:6px; text-transform:uppercase;">2. Your Name / Organization</label>
-    <input type="text" id="mkscaClientName" placeholder="e.g., Jane Doe / Acme Enterprises" style="width:100%; box-sizing:border-box; padding:10px; background:#1e293b; border:1px solid #475569; color:#ffffff; font-size:14px; margin-bottom:14px;">
-
-    <label for="mkscaNotes" style="display:block; font-family:'Courier New', monospace; font-size:11px; color:#94a3b8; margin-bottom:6px; text-transform:uppercase;">3. Brief Operational Summary (Optional)</label>
-    <textarea id="mkscaNotes" rows="3" placeholder="Briefly describe your vetting scope, audit location, or timeline..." style="width:100%; box-sizing:border-box; padding:10px; background:#1e293b; border:1px solid #475569; color:#ffffff; font-size:14px; margin-bottom:18px;"></textarea>
-
-    <button type="button" onclick="dispatchMkscaWhatsApp()" style="width:100%; padding:12px; background:#0284c7; border:none; color:#ffffff; font-family:'Courier New', monospace; font-weight:bold; font-size:13px; letter-spacing:1px; text-transform:uppercase; cursor:pointer;">
-      DISPATCH BRIEF VIA WHATSAPP &rarr;
-    </button>
-
-    <p style="margin:10px 0 0 0; font-size:11px; color:#64748b; text-align:center;">Advisory &amp; Intelligence Only &bull; No Uniformed Guard Deployment</p>
-  </div>
-</div>
-
-<script>
-  function openMkscaModal(preselect) {
-    if (preselect) {
-      const selectEl = document.getElementById('mkscaService');
-      if ([...selectEl.options].some(opt => opt.value === preselect)) {
-        selectEl.value = preselect;
-      }
-    }
-    document.getElementById('mkscaModal').style.display = 'flex';
-  }
-
-  function closeMkscaModal() {
-    document.getElementById('mkscaModal').style.display = 'none';
-  }
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeMkscaModal();
-  });
-
-  function dispatchMkscaWhatsApp() {
-    const service = document.getElementById('mkscaService').value;
-    const client = document.getElementById('mkscaClientName').value.trim() || 'Prospective Client';
-    const notes = document.getElementById('mkscaNotes').value.trim() || 'Requesting initial consultation and scope review.';
-
-    const message = `*MKSCA INTELLIGENCE DESK — CONFIDENTIAL INQUIRY*\n` +
-                    `----------------------------------------\n` +
-                    `*Directorate:* ${service}\n` +
-                    `*Client / Org:* ${client}\n` +
-                    `*Scope / Notes:* ${notes}\n` +
-                    `----------------------------------------\n` +
-                    `_Sent via mksca.co.ke Web Portal_`;
-
-    const waUrl = `https://wa.me{encodeURIComponent(message)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-    closeMkscaModal();
-  }
-</script>
-
