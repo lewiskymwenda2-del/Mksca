@@ -1,123 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MKSCA | Mwenda Kiambi Security Consulting Agency</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #0a0f1a;
-            --bg-slate: #111827;
-            --bg-light: #f8fafc;
-            --text-dark: #0f172a;
-            --text-muted: #475569;
-            --text-light: #f1f5f9;
-            --accent-gold: #c59b27;
-            --accent-blue: #1e3a8a;
-            --border-subtle: #e2e8f0;
-            --border-dark: #1e293b;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; color: var(--text-dark); background: #fff; line-height: 1.6; }
-        .top-banner { background: #05080f; color: #94a3b8; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 8px 16px; border-bottom: 1px solid var(--border-dark); }
-        header { background: var(--bg-dark); color: var(--text-light); position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid var(--accent-gold); }
-        .nav-container { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
-        .brand-text h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
-        .brand-text span { font-size: 0.68rem; color: #94a3b8; letter-spacing: 0.1em; text-transform: uppercase; display: block; }
-        nav ul { display: flex; list-style: none; gap: 24px; }
-        nav a { color: #e2e8f0; text-decoration: none; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
-        nav a:hover { color: var(--accent-gold); }
-        .btn-briefing { background: var(--accent-gold); color: #0a0f1a; padding: 9px 14px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border: none; cursor: pointer; }
-        .hero { background: linear-gradient(135deg, #070b14 0%, #111c33 100%); color: #fff; padding: 64px 20px; border-bottom: 1px solid var(--border-dark); }
-        .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
-        .hero-kicker { color: var(--accent-gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; display: block; }
-        .hero h2 { font-family: 'Merriweather', serif; font-size: 2.3rem; line-height: 1.25; margin-bottom: 20px; }
-        .hero p { color: #cbd5e1; font-size: 1rem; margin-bottom: 28px; }
-        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-        .btn-primary { background: #fff; color: var(--bg-dark); padding: 13px 22px; font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; border: none; cursor: pointer; }
-        .btn-secondary { border: 1px solid #64748b; color: #fff; padding: 13px 22px; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; background: transparent; cursor: pointer; }
-        .hero-panel { background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; border-left: 4px solid var(--accent-gold); padding: 26px; }
-        .hero-panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent-gold); margin-bottom: 14px; }
-        .hero-panel ul { list-style: none; }
-        .hero-panel li { padding: 10px 0; border-bottom: 1px solid #1e293b; font-size: 0.9rem; color: #e2e8f0; }
-        .hero-panel li:last-child { border-bottom: none; }
-        .mandate-strip { background: var(--bg-light); border-bottom: 1px solid var(--border-subtle); padding: 24px 20px; }
-        .mandate-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; font-size: 0.92rem; color: var(--text-dark); }
-        .mandate-badge { background: var(--bg-dark); color: var(--accent-gold); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; padding: 8px 12px; text-transform: uppercase; white-space: nowrap; }
-        section { padding: 64px 20px; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .section-header { border-bottom: 2px solid var(--text-dark); padding-bottom: 14px; margin-bottom: 36px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
-        .section-header h2 { font-family: 'Merriweather', serif; font-size: 1.75rem; }
-        .section-header span { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-        .intel-card { border: 1px solid var(--border-subtle); padding: 28px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
-        .card-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-blue); margin-bottom: 10px; display: block; }
-        .intel-card h3 { font-family: 'Merriweather', serif; font-size: 1.2rem; margin-bottom: 12px; }
-        .intel-card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px; }
-        .card-link { background: none; border: none; color: var(--bg-dark); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; text-align: left; padding: 0; }
-        .card-link:hover { color: var(--accent-gold); }
-        .directorates { background: var(--bg-dark); color: var(--text-light); }
-        .directorates .section-header { border-bottom-color: #334155; }
-        .directorates .section-header h2 { color: #fff; }
-        .directorates .section-header span { color: var(--accent-gold); }
-        .dept-card { background: var(--bg-slate); border: 1px solid #334155; padding: 28px; }
-        .dept-card h3 { font-family: 'Merriweather', serif; font-size: 1.15rem; color: #fff; margin-bottom: 10px; }
-        .dept-card p { color: #94a3b8; font-size: 0.92rem; }
-        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-        .exec-box { background: var(--bg-light); border-left: 4px solid var(--bg-dark); padding: 30px; }
-        .exec-box h3 { font-family: 'Merriweather', serif; font-size: 1.35rem; margin-bottom: 6px; }
-        .exec-role { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-blue); margin-bottom: 14px; display: block; }
-        footer { background: #05080f; color: #94a3b8; padding: 48px 20px 28px; font-size: 0.85rem; }
-        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #1e293b; }
-        .footer-grid h4 { color: #fff; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.78rem; margin-bottom: 14px; }
-        .footer-grid ul { list-style: none; }
-        .footer-grid li { margin-bottom: 8px; }
-        .footer-grid a { color: #94a3b8; text-decoration: none; }
-        .footer-bottom { max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.76rem; }
-        @media (max-width: 850px) {
-            .hero-inner, .two-col, .footer-grid { grid-template-columns: 1fr; }
-            nav ul { display: none; }
-            .hero h2 { font-size: 1.85rem; }
-            .mandate-inner { flex-direction: column; align-items: flex-start; }
-        }
-    </style>
-</head>
-<body>
-    <div class="top-banner">Mwenda Kiambi Security Consulting Agency LTD &bull; Intelligence, Due Diligence &amp; Risk Advisory</div>
-    <header>
-        <div class="nav-container">
-            <a href="#" class="brand">
-                <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org">
-                    <circle cx="50" cy="50" r="46" stroke="#c59b27" stroke-width="3"/>
-                    <circle cx="50" cy="50" r="38" stroke="#c59b27" stroke-width="1" stroke-dasharray="3 3"/>
-                    <polygon points="50,14 58,42 86,50 58,58 50,86 42,58 14,50 42,42" fill="none" stroke="#c59b27" stroke-width="2.5"/>
-                    <circle cx="50" cy="50" r="8" fill="#c59b27"/>
-                </svg>
-                <div class="brand-text">
-                    <h1>Mwenda Kiambi</h1>
-                    <span>Security Consulting Agency</span>
+                <p>Mwenda Kiambi Security Consulting Agency (MKSCA) provides executive background vetting, private investigative analysis, and organizational risk mitigation across Kenya. We deliver clarity before commitment.</p>
+                <div class="hero-actions">
+                    <button type="button" onclick="openMkscaModal()" class="btn-primary">Initiate Confidential Intake</button>
+                    <a href="#capabilities" class="btn-secondary">Explore Capabilities</a>
                 </div>
-            </a>
-            <nav><a href="javascript:void(0)" onclick="openMkscaModal()" class="btn-briefing">Request Vetting</a>
-
+            </div>
+            <div class="hero-panel">
+                <h3>Operational Scope &amp; Mandate</h3>
                 <ul>
-                    <li><a href="#capabilities">Capabilities</a></li>
-                    <li><a href="#directorates">Directorates</a></li>
-                    <li><a href="#leadership">Command</a></li>
-                    <li><a href="#contact">Briefing Request</a></li>
+                    <li><strong>Background Checks:</strong> Executive, pre-employment &amp; corporate due diligence</li>
+                    <li><strong>Private Investigations:</strong> Fact-finding, fraud tracing &amp; evidentiary reporting</li>
+                    <li><strong>Risk &amp; System Audits:</strong> CCTV vulnerability, POS hardening &amp; KDPA compliance</li>
+                    <li><strong>Community Protection:</strong> Males Against GBV, Child &amp; Youth Safety Directorates</li>
                 </ul>
-            </nav>
-            <button type="button" onclick="openMkscaModal()" class="btn-briefing">Request Vetting</button>
+            </div>
         </div>
-    </header>
+    </section>
 
-    <section class="hero">
-        <div class="hero-inner">
-            <div>
-                <span class="hero-kicker">Strategic Security Intelligence &bull; Est. 2023</span>
-                <h2>Actionable Intelligence for High-Stakes Decisions.</h2>
+    <div class="mandate-strip">
+        <div class="mandate-inner">
+            <span class="mandate-badge">Operational Notice</span>
+            <p>MKSCA operates strictly as an intelligence, due diligence, and security consulting agency. <strong>We do not deploy uniformed physical guards.</strong></p>
+        </div>
+    </div>
+
+    <section id="capabilities">
+        <div class="container">
+            <div class="section-header">
+                <h2>Core Intelligence Capabilities</h2>
+                <span>Advisory &amp; Investigative Divisions</span>
+            </div>
+            <div class="grid-3">
+                <div class="intel-card">
+                    <div>
+                        <span class="card-tag">Division 01 &bull; Due Diligence</span>
+                        <h3>Background Checks &amp; Vetting</h3>
+                        <p>Comprehensive identity, employment, reputational, and integrity screening for executives, sensitive hires, and prospective business partners.</p>
+                    </div>
+                    <button type="button" onclick="openMkscaModal('Executive & Pre-Employment Background Vetting')" class="card-link">Request Vetting Brief &rarr;</button>
+                </div>
+                <div class="intel-card">
+                    <div>
+                        <span class="card-tag">Division 02 &bull; Fact-Finding</span>
+                        <h3>Private &amp; Corporate Investigations</h3>
+                        <p>Discreet internal loss inquiries, asset verification, and structured investigative reporting designed to withstand executive and legal scrutiny.</p>
+                    </div>
+                    <button type="button" onclick="openMkscaModal('Private & Corporate Investigative Analysis')" class="card-link">Initiate Investigation &rarr;</button>
+                </div>
+                <div class="intel-card">
+                    <div>
+                        <span class="card-tag">Division 03 &bull; Risk &amp; Compliance</span>
+                        <h3>Security Audits &amp; KDPA Advisory</h3>
+                        <p>Technical vulnerability assessments for retail, commercial, and institutional infrastructure, including CCTV coverage, POS hardening, and Kenya Data Protection Act compliance.</p>
+                    </div>
+                    <button type="button" onclick="openMkscaModal('CCTV Surveillance & System Security Audit')" class="card-link">Schedule Site Audit &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
