@@ -179,7 +179,28 @@
         var c=document.getElementById('mkscaClientName').value.trim()||'Prospective Client';
         var n=document.getElementById('mkscaNotes').value.trim()||'Requesting initial consultation.';
         var msg='*MKSCA INTELLIGENCE DESK — INQUIRY*\n*Directorate:* '+s+'\n*Client:* '+c+'\n*Notes:* '+n+'\n_Sent via mksca.co.ke_';
-        window.open('https://whatsapp.com');
+        window.open('https://whatsapp.com');    <script>
+      function openMkscaModal(s) {
+        if (s) document.getElementById('mkscaService').value = s;
+        document.getElementById('mkscaModal').style.display = 'flex';
+      }
+      function closeMkscaModal() {
+        document.getElementById('mkscaModal').style.display = 'none';
+      }
+      function dispatchMkscaWhatsApp() {
+        var s = document.getElementById('mkscaService').value;
+        var c = document.getElementById('mkscaClientName').value.trim() || 'Prospective Client';
+        var n = document.getElementById('mkscaNotes').value.trim() || 'Requesting initial consultation.';
+        var msg = '*MKSCA INTELLIGENCE DESK — INQUIRY*\n*Directorate:* ' + s + '\n*Client:* ' + c + '\n*Notes:* ' + n + '\n_Sent via mksca.co.ke_';
+        var base = 'https:/' + '/wa.me/';
+        var phone = '254707266374';
+        window.open(base + phone + '?text=' + encodeURIComponent(msg), '_blank');
+        closeMkscaModal();
+      }
+    </script>
+</body>
+</html>
+
         closeMkscaModal();
       }
     </script>
